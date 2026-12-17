@@ -1,0 +1,17 @@
+@inject IJSRuntime JSRuntime
+
+<p>0行目0列目のセルのアドレス: @this._CellAddressString</p>
+
+@code {
+    private string _CellAddressString = "";
+
+    protected override void OnInitialized()
+    {
+        Workbook.InProcessRuntime ??= this.JSRuntime as IJSInProcessRuntime;
+
+        var workbook = new Workbook();
+        var worksheet = workbook.Worksheets.Add("Sheet1");
+
+        this._CellAddressString = WorksheetCell.GetCellAddressString(worksheet.Rows[0], 0, CellReferenceMode.A1, false, true, true);
+    }
+}
