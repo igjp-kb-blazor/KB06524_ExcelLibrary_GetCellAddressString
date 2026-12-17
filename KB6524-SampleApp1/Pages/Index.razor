@@ -1,0 +1,23 @@
+﻿@page "/"
+@using Microsoft.JSInterop
+@using Infragistics.Documents.Excel
+
+<p>0行目0列目のセルのアドレス: @cellAddressString</p>
+
+@code {
+    private String cellAddressString = "";
+
+    [Inject]
+    public IJSRuntime Runtime { get; set; }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        Workbook.InProcessRuntime = (IJSInProcessRuntime)this.Runtime;
+
+        var workbook = new Workbook();
+        var worksheet = workbook.Worksheets.Add("Sheet1");
+
+        this.cellAddressString = WorksheetCell.GetCellAddressString(worksheet.Rows[0], 0, CellReferenceMode.A1, false, true, true);
+    }
+}
